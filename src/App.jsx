@@ -28,41 +28,35 @@ export default function App() {
     }
   }, [query])
 
+  const normaliseChar = (char) => alphabet.includes(char) ? char : '-'
+
   const handleSubmit = () => {
     const rand = new Chance(key1 + key2);
     const decrypted = []
+
     for (const char of cipherText) {
-      let index
-      if (alphabet.includes(char)) {
-        index = alphabet.indexOf(char)
-      } else {
-        index = alphabet.indexOf('-')
-      }
+      const index = alphabet.indexOf(normaliseChar(char))
       const increment = rand.integer({ min: 0, max: alphabet.length - 1 });
-      
       const newIndex = ((index - increment) + alphabet.length) % alphabet.length;
-      
+
       decrypted.push(alphabet[newIndex])
-  
     }
+
     setPlaintext(decrypted.join(''))
   }
 
   const handleEncryptSubmit = () => {
     const rand = new Chance(key1 + key2);
     const encrypted = []
-    
+
     for (const char of message) {
-      if (alphabet.includes(char)) {
-        const index = alphabet.indexOf(char)
-        const increment = rand.integer({ min: 0, max: alphabet.length - 1 });
-        
-        const newIndex = (index + increment) % alphabet.length;
-        
-        
-        encrypted.push(alphabet[newIndex])
-      }
+      const index = alphabet.indexOf(normaliseChar(char))
+      const increment = rand.integer({ min: 0, max: alphabet.length - 1 });
+      const newIndex = (index + increment) % alphabet.length;
+
+      encrypted.push(alphabet[newIndex])
     }
+
     setCiphertext(encrypted.join(''))
   }
 
@@ -87,10 +81,10 @@ export default function App() {
             offset = alphabetChars.indexOf(plaintext[idx])
           }
           return (
-          <div className="char-wrapper">
+          <div key={idx} className="char-wrapper">
             <div className="char-column" style={{top: - (offset * 20)}}>
             {alphabetChars.map(char => {
-              return <span style={{height: 20 }} className="single-char">{char}</span>
+              return <span key={char} style={{height: 20 }} className="single-char">{char}</span>
             })}
             </div>
           </div>
